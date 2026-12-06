@@ -40,17 +40,17 @@ return {
     maxKeysSearchTime = 40000,  -- Maximum hotwire time in milliseconds
 
     -- Police Alert Settings
-    alertCooldown = 10000,         -- Cooldown period in milliseconds (10 seconds)
-    policeAlertChance = 0.75,      -- Chance of alerting the police during the day
-    policeNightAlertChance = 0.50, -- Chance of alerting the police at night (times: 01-06)
+    alertCooldown = 10000,           -- Cooldown period in milliseconds (10 seconds)
+    policeAlertChance = 0.75,        -- Theft alerts are routed through this hook
+    policeNightAlertChance = 0.50,   -- Theft alerts are routed through this hook (times: 01-06)
     policeAlertNightStartHour = 1,
     policeAlertNightDuration = 5,
 
     ---Sends an alert to police
     ---@param crime string
     ---@param vehicle number entity
-    alertPolice = function(crime, vehicle)
-        TriggerServerEvent('police:server:policeAlert', locale("info.vehicle_theft") .. crime)
+    alertPolice = function(crime, vehicle)            -- No dispatch resource is installed; avoid sending events to a nonexistent dispatcher.
+            -- Signal theft consequences can be connected here when that intel adapter is designed.
     end,
 
     vehicleAlarmDuration = 10000,

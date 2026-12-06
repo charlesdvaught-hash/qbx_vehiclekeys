@@ -3,7 +3,7 @@ game 'gta5'
 
 description 'vehicle key management system'
 repository 'https://github.com/Qbox-project/qbx_vehiclekeys'
-version '1.0.3'
+version '1.0.2+38-g898783c'
 
 ox_lib 'locale'
 
