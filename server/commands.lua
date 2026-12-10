@@ -73,7 +73,9 @@ lib.addCommand(locale('addcom.givekeys'), {
     },
     restricted = false,
 }, function (source, args)
-    transferKeys(source, args[locale('addcom.givekeys_id')], true)
+    local target = args[locale('addcom.givekeys_id')]
+    if target == 'me' or (target == nil and source ~= 0) then target = source end
+    transferKeys(source, target, true)
 end)
 
 lib.addCommand(locale('addcom.addkeys'), {
@@ -90,5 +92,6 @@ lib.addCommand(locale('addcom.addkeys'), {
 }, function (source, args)
     if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
     local playerId = args[locale('addcom.addkeys_id')]
+    if playerId == 'me' or (playerId == nil and source ~= 0) then playerId = source end
     transferKeys(source, playerId, false)
 end)
